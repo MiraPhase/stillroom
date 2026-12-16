@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="bone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SC-01 Ambient Soundscape Console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="console-chassis" aria-labelledby="console-title">
+    <svg class="chassis-screw screw-tl" viewBox="0 0 10 10" aria-hidden="true">
+      <circle class="screw-rim" cx="5" cy="5" r="4.5"/>
+      <path class="screw-highlight" d="M1.6 5a3.4 3.4 0 0 1 3.4-3.4"/>
+      <path class="screw-socket" d="M5 2.9l1.8 1.05v2.1L5 7.1 3.2 6.05v-2.1z"/>
+    </svg>
+    <svg class="chassis-screw screw-tr" viewBox="0 0 10 10" aria-hidden="true">
+      <circle class="screw-rim" cx="5" cy="5" r="4.5"/>
+      <path class="screw-highlight" d="M1.6 5a3.4 3.4 0 0 1 3.4-3.4"/>
+      <path class="screw-socket" d="M5 2.9l1.8 1.05v2.1L5 7.1 3.2 6.05v-2.1z"/>
+    </svg>
+    <svg class="chassis-screw screw-bl" viewBox="0 0 10 10" aria-hidden="true">
+      <circle class="screw-rim" cx="5" cy="5" r="4.5"/>
+      <path class="screw-highlight" d="M1.6 5a3.4 3.4 0 0 1 3.4-3.4"/>
+      <path class="screw-socket" d="M5 2.9l1.8 1.05v2.1L5 7.1 3.2 6.05v-2.1z"/>
+    </svg>
+    <svg class="chassis-screw screw-br" viewBox="0 0 10 10" aria-hidden="true">
+      <circle class="screw-rim" cx="5" cy="5" r="4.5"/>
+      <path class="screw-highlight" d="M1.6 5a3.4 3.4 0 0 1 3.4-3.4"/>
+      <path class="screw-socket" d="M5 2.9l1.8 1.05v2.1L5 7.1 3.2 6.05v-2.1z"/>
+    </svg>
+
+    <header class="console-header">
+      <div class="identity">
+        <div class="nameplate">
+          <h1 id="console-title">
+            <span class="model-number">SC-01</span>
+            <span class="model-caption">SOUNDSCAPE CONSOLE</span>
+          </h1>
+          <div class="perforations" aria-hidden="true"></div>
+        </div>
+        <div class="identity-controls">
+          <button class="micro-btn power-btn" id="power" type="button" aria-label="Power" aria-pressed="false">
+            <span class="led" aria-hidden="true"></span>PWR
+          </button>
+          <button class="theme-switch" id="theme" type="button" role="switch" aria-label="Anodized Charcoal theme" aria-checked="false">
+            <span data-theme-label="bone">BONE</span><span data-theme-label="charcoal">CHAR</span>
+          </button>
+        </div>
+      </div>
+      <section class="telemetry-screen" aria-label="Audio telemetry">
+        <div class="screen-plot">
+          <canvas id="scope" aria-label="Oscilloscope and left and right audio meters"></canvas>
+        </div>
+        <div class="telemetry-status">
+          <span class="engine-status" id="engine-status" data-state="standby" role="status"><span class="status-lamp" aria-hidden="true"></span><span id="engine-code">STBY</span></span>
+          <span id="timer-status" role="timer">TMR --:--</span>
+          <span id="memory-status" aria-live="polite">P1 · RAIN STUDY</span>
+          <span id="peak-status">PK −∞ dB</span>
+        </div>
+      </section>
+    </header>
+
+    <div class="main-deck">
+      <section class="channel-bank" aria-label="Soundscape channels">
+        <section class="channel-strip" data-channel="rain" aria-labelledby="label-rain">
+          <span class="channel-number" aria-hidden="true">01</span>
+          <h2 class="track-title" id="label-rain">RAIN</h2>
+          <button class="micro-btn track-toggle" type="button" aria-label="rain channel" aria-pressed="true">
+            <span class="led" aria-hidden="true"></span>ON
+          </button>
+          <div class="fader-unit has-signal" style="--position: 0.68" role="slider" tabindex="0"
+               aria-label="rain level" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-slot" aria-hidden="true"></span>
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-carriage" aria-hidden="true"><span class="fader-cap"></span></span>
+            <span class="fader-reference" aria-hidden="true"><span>10</span><span>5</span><span>0</span></span>
+          </div>
+          <output class="track-value" aria-hidden="true">68%</output>
+          <span class="track-subtitle" lang="zh-CN">细雨</span>
+        </section>
+        <section class="channel-strip" data-channel="wind" aria-labelledby="label-wind">
+          <span class="channel-number" aria-hidden="true">02</span>
+          <h2 class="track-title" id="label-wind">WIND</h2>
+          <button class="micro-btn track-toggle" type="button" aria-label="wind channel" aria-pressed="true">
+            <span class="led" aria-hidden="true"></span>ON
+          </button>
+          <div class="fader-unit has-signal" style="--position: 0.28" role="slider" tabindex="0"
+               aria-label="wind level" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28">
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-slot" aria-hidden="true"></span>
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-carriage" aria-hidden="true"><span class="fader-cap"></span></span>
+          </div>
+          <output class="track-value" aria-hidden="true">28%</output>
+          <span class="track-subtitle" lang="zh-CN">山风</span>
+        </section>
+        <section class="channel-strip is-muted" data-channel="fire" aria-labelledby="label-fire">
+          <span class="channel-number" aria-hidden="true">03</span>
+          <h2 class="track-title" id="label-fire">FIRE</h2>
+          <button class="micro-btn track-toggle" type="button" aria-label="fire channel" aria-pressed="false">
+            <span class="led" aria-hidden="true"></span>ON
+          </button>
+          <div class="fader-unit" style="--position: 0" role="slider" tabindex="0"
+               aria-label="fire level" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-slot" aria-hidden="true"></span>
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-carriage" aria-hidden="true"><span class="fader-cap"></span></span>
+          </div>
+          <output class="track-value" aria-hidden="true">0%</output>
+          <span class="track-subtitle" lang="zh-CN">壁炉</span>
+        </section>
+        <section class="channel-strip" data-channel="brown" aria-labelledby="label-brown">
+          <span class="channel-number" aria-hidden="true">04</span>
+          <h2 class="track-title" id="label-brown">BROWN</h2>
+          <button class="micro-btn track-toggle" type="button" aria-label="brown channel" aria-pressed="true">
+            <span class="led" aria-hidden="true"></span>ON
+          </button>
+          <div class="fader-unit has-signal" style="--position: 0.32" role="slider" tabindex="0"
+               aria-label="brown level" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32">
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-slot" aria-hidden="true"></span>
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-carriage" aria-hidden="true"><span class="fader-cap"></span></span>
+          </div>
+          <output class="track-value" aria-hidden="true">32%</output>
+          <span class="track-subtitle" lang="zh-CN">褐噪</span>
+        </section>
+        <section class="channel-strip" data-channel="room" aria-labelledby="label-room">
+          <span class="channel-number" aria-hidden="true">05</span>
+          <h2 class="track-title" id="label-room">ROOM</h2>
+          <button class="micro-btn track-toggle" type="button" aria-label="room channel" aria-pressed="true">
+            <span class="led" aria-hidden="true"></span>ON
+          </button>
+          <div class="fader-unit has-signal" style="--position: 0.24" role="slider" tabindex="0"
+               aria-label="room level" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24">
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-slot" aria-hidden="true"></span>
+            <span class="fader-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="fader-carriage" aria-hidden="true"><span class="fader-cap"></span></span>
+          </div>
+          <output class="track-value" aria-hidden="true">24%</output>
+          <span class="track-subtitle" lang="zh-CN">底噪</span>
+        </section>
+      </section>
+
+      <div class="deck-divider" aria-hidden="true"></div>
+
+      <section class="master-section" aria-label="Master section">
+        <div class="master-dial">
+          <div class="master-knob" id="master-knob" role="slider" tabindex="0" aria-label="Master volume"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" style="--angle: 67.5deg">
+            <svg class="dial-scale" viewBox="0 0 116 116" aria-hidden="true">
+            <line class="knob-tick is-major" x1="24.059" y1="91.941" x2="19.109" y2="96.891"/>
+            <line class="knob-tick" x1="15.595" y1="86.334" x2="12.269" y2="88.556"/>
+            <line class="knob-tick" x1="10.882" y1="77.517" x2="7.187" y2="79.048"/>
+            <line class="knob-tick" x1="7.980" y1="67.950" x2="4.057" y2="68.730"/>
+            <line class="knob-tick is-major" x1="10.000" y1="58.000" x2="3.000" y2="58.000"/>
+            <line class="knob-tick" x1="7.980" y1="48.050" x2="4.057" y2="47.270"/>
+            <line class="knob-tick" x1="10.882" y1="38.483" x2="7.187" y2="36.952"/>
+            <line class="knob-tick" x1="15.595" y1="29.666" x2="12.269" y2="27.444"/>
+            <line class="knob-tick is-major" x1="24.059" y1="24.059" x2="19.109" y2="19.109"/>
+            <line class="knob-tick" x1="29.666" y1="15.595" x2="27.444" y2="12.269"/>
+            <line class="knob-tick" x1="38.483" y1="10.882" x2="36.952" y2="7.187"/>
+            <line class="knob-tick" x1="48.050" y1="7.980" x2="47.270" y2="4.057"/>
+            <line class="knob-tick is-major" x1="58.000" y1="10.000" x2="58.000" y2="3.000"/>
+            <line class="knob-tick" x1="67.950" y1="7.980" x2="68.730" y2="4.057"/>
+            <line class="knob-tick" x1="77.517" y1="10.882" x2="79.048" y2="7.187"/>
+            <line class="knob-tick" x1="86.334" y1="15.595" x2="88.556" y2="12.269"/>
+            <line class="knob-tick is-major" x1="91.941" y1="24.059" x2="96.891" y2="19.109"/>
+            <line class="knob-tick" x1="100.405" y1="29.666" x2="103.731" y2="27.444"/>
+            <line class="knob-tick" x1="105.118" y1="38.483" x2="108.813" y2="36.952"/>
+            <line class="knob-tick" x1="108.020" y1="48.050" x2="111.943" y2="47.270"/>
+            <line class="knob-tick is-major" x1="106.000" y1="58.000" x2="113.000" y2="58.000"/>
+            <line class="knob-tick" x1="108.020" y1="67.950" x2="111.943" y2="68.730"/>
+            <line class="knob-tick" x1="105.118" y1="77.517" x2="108.813" y2="79.048"/>
+            <line class="knob-tick" x1="100.405" y1="86.334" x2="103.731" y2="88.556"/>
+            <line class="knob-tick is-major" x1="91.941" y1="91.941" x2="96.891" y2="96.891"/>
+              <circle class="dial-limit" cx="99.719" cy="99.719" r="1.15"/>
+            </svg>
+            <span class="knob-bed" aria-hidden="true"></span>
+            <span class="knob-rotor" aria-hidden="true"><span class="knob-face"><span class="knob-needle"></span></span></span>
+          </div>
+          <div class="dial-caption"><span>MASTER</span><output id="master-value" aria-hidden="true">75%</output></div>
+        </div>
+
+        <div class="master-controls">
+          <div class="transport">
+            <div class="mute-control">
+              <button class="micro-btn" id="mute" type="button" aria-label="Master mute" aria-pressed="false">
+                <span class="led" aria-hidden="true"></span>MUTE
+              </button>
+              <div class="control-sublabel" id="mute-sublabel" aria-hidden="true">OUTPUT</div>
+            </div>
+            <div class="timer-control">
+              <button class="micro-btn" id="timer" type="button" aria-label="Focus timer, off">TIMER</button>
+              <div class="timer-lamps" aria-hidden="true">
+                <span data-minutes="15"><i class="led"></i>15</span>
+                <span data-minutes="30"><i class="led"></i>30</span>
+                <span data-minutes="60"><i class="led"></i>60</span>
+              </div>
+            </div>
+          </div>
+          <div class="preset-bank" aria-label="Presets" role="group">
+            <button class="micro-btn" type="button" data-preset="0" aria-pressed="true"><span class="led" aria-hidden="true"></span>P1</button>
+            <button class="micro-btn" type="button" data-preset="1" aria-pressed="false"><span class="led" aria-hidden="true"></span>P2</button>
+            <button class="micro-btn" type="button" data-preset="2" aria-pressed="false"><span class="led" aria-hidden="true"></span>P3</button>
+            <button class="micro-btn" id="store" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span>STORE</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="console-footer">
+      <span>SPACE PWR · M MUTE · T THEME · 1–3 MEM · SHIFT FINE</span>
+      <span>REALTIME DSP // 5-CH SYNTH</span>
+    </footer>
+  </main>
+  <script defer src="./audio-engine.js"></script>
+  <script defer src="./visualizer.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

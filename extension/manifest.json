@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "SC-01 Ambient Soundscape Console",
+  "version": "1.0.0",
+  "description": "A five-channel ambient sound mixer with background playback and a focus timer.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "offscreen",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SC-01 Ambient Soundscape Console",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "toggle-power": {
+      "suggested_key": {
+        "default": "Alt+Shift+9"
+      },
+      "description": "Toggle SC-01 power"
+    },
+    "toggle-mute": {
+      "suggested_key": {
+        "default": "Alt+Shift+8"
+      },
+      "description": "Toggle SC-01 master mute"
+    }
+  }
+}
