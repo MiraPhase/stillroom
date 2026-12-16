@@ -29,7 +29,11 @@ test('MV3 has only the expected permissions and local entry points', () => {
 
 for (const page of ['docs/index.html', 'extension/popup.html', 'extension/offscreen.html']) {
   test(page + ' loads local assets and parsable scripts', () => {
-    const refs = [...read(page).matchAll(/\b(?:src|href)="([^"]+)"/g)].map(m => m[1]);
+    const html = read(page);
+    // Only a deliberate click in the web console can take the visitor to the repository.
+    const link = '<a class="repo-link" href="https://github.com/MiraPhase/stillroom" target="_blank" rel="noopener noreferrer"';
+    assert.equal(html.split(link).length - 1, page === 'docs/index.html' ? 1 : 0);
+    const refs = [...html.replace(link, '').matchAll(/\b(?:src|href)="([^"]+)"/g)].map(m => m[1]);
     assert.ok(refs.includes(page.endsWith('offscreen.html') ? './offscreen.js' : './app.js'));
     for (const ref of refs) {
       if (ref === 'data:,' && page === 'docs/index.html') continue;

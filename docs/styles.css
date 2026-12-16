@@ -748,6 +748,23 @@ body {
   letter-spacing: .035em;
 }
 
+.console-footer .repo-link {
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.console-footer .repo-link:hover { text-decoration-thickness: 2px; }
+.console-footer .repo-link:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+@media (max-width: 760px) {
+  .console-footer .dsp-spec { display: none; }
+}
+
 @media (max-width: 860px) {
   body { padding: 16px 0; }
   .console-chassis { max-height: none; grid-template-rows: auto auto auto; }
